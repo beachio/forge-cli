@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { isAbsolute, resolve } from 'node:path';
 import type { Command } from 'commander';
+import { resolveAuth } from '../../auth/resolver.js';
 import { readForgeConfig } from '../../config/forge-config.js';
 import { resolveFeedbackSiteQuery } from '../feedback/shared.js';
 import { ForgeError } from '../../utils/errors.js';
@@ -46,12 +47,13 @@ export interface IgniteStatusResponse {
 
 export function igniteContext(cmd: Command, site?: string): Promise<IgniteContext> {
   const { programOpts, igniteOpts } = splitAncestors(cmd);
-  const token = programOpts.token as string | undefined;
+  const flagToken = programOpts.token as string | undefined;
+  const auth = resolveAuth({ token: flagToken });
   return resolveFeedbackSiteQuery({
     site: site || (igniteOpts.site as string | undefined),
     siteToken: programOpts.siteToken as string | undefined,
-    token,
-  }).then((siteQuery) => ({ token, siteQuery }));
+    token: auth.tokenType === 'cli' ? auth.token : flagToken,
+  }).then((siteQuery) => ({ token: auth.token, siteQuery }));
 }
 
 export function cloudCodePath(file?: string): string {
