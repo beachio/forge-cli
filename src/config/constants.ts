@@ -28,6 +28,12 @@ export const API_PATHS = {
   organisationsSwitch: '/api/v2/cli/organisations/switch',
   projects: '/api/v2/cli/projects',
   feedbacks: '/api/v2/cli/feedbacks',
+  ignite: '/api/v2/cli/ignite',
+  igniteLogs: '/api/v2/cli/ignite/logs',
+  igniteSchema: '/api/v2/cli/ignite/schema',
+  igniteRoles: '/api/v2/cli/ignite/roles',
+  igniteSecurity: '/api/v2/cli/ignite/security',
+  igniteCode: '/api/v2/cli/ignite/code',
 
   oauthAuthorize: '/oauth/authorize',
   oauthToken: '/oauth/token',

@@ -8,6 +8,7 @@ export interface ForgeConfig {
   ignore?: string[];
   compiler?: string;
   deploy_directory?: string;
+  ignite_cloud_code?: string;
 }
 
 export function getConfigPath(dir?: string): string {
