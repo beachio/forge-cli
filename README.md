@@ -254,6 +254,31 @@ forge token create --name "Feedback review agent" \
   --scopes feedbacks:read,feedbacks:write --site-ids 57972
 ```
 
+### Ignite
+
+Read a site's Forge Ignite instance, and push cloud code from a local file. A push creates a new version and deploys it the same way an editor save does. An open Forge dashboard follows that deploy and updates the editor when the buffer has no unsaved changes.
+
+```bash
+forge ignite status --site my-site.getforge.io
+forge ignite logs --site my-site.getforge.io
+forge ignite schema --site my-site.getforge.io --class Player
+forge ignite roles --site my-site.getforge.io
+forge ignite security --site my-site.getforge.io
+forge ignite code push --site my-site.getforge.io --file cloud/main.js --message "Add ping"
+forge ignite code push --wait
+```
+
+Set `ignite_cloud_code` in `forge.json` to skip `--file`. `ignite:read` covers the read commands. `ignite:write` pushes cloud code and also allows those reads. `--json` is the form agent sessions should use.
+
+| Command | Description |
+|---|---|
+| `ignite status` | Deploy state, URLs, billing, current cloud code version |
+| `ignite logs` | Recent Ignite server logs |
+| `ignite schema` | Classes, fields, and class-level permissions |
+| `ignite roles` | Role names, ACLs, and member counts |
+| `ignite security` | Security posture from the image and stored env |
+| `ignite code push` | Version and deploy a local cloud code file |
+
 ### Delete a Site
 
 ```bash
@@ -615,6 +640,12 @@ Use `forge auth doctor --json` in CI to verify token resolution before deploying
 | `forge project delete <id>` | Delete a project |
 | `forge project add-site <id>` | Add a site to a project |
 | `forge project remove-site <id>` | Remove a site from a project |
+| `forge ignite status` | Show Ignite status for a site |
+| `forge ignite logs` | Read recent Ignite logs |
+| `forge ignite schema` | Show classes and class-level permissions |
+| `forge ignite roles` | List Ignite roles |
+| `forge ignite security` | Show Ignite security settings |
+| `forge ignite code push` | Deploy a local cloud code file as a new version |
 | `forge init` | Create forge.json |
 
 ## Development
